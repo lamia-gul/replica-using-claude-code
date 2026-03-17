@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Store - Marketplace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-gray-100">
+    <!-- Navigation -->
+    <nav class="bg-gray-800 border-b border-gray-700 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-8">
+                    <h1 class="text-2xl font-bold text-white">Marketplace</h1>
+                    <div class="hidden md:flex space-x-4">
+                        <a href="/" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Home</a>
+                        <a href="#" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Products</a>
+                        <a href="#" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Deals</a>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="text-gray-300 hover:text-white">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </button>
+                    <a href="#" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md text-sm font-medium">Sign In</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Create Store Form -->
+    <div class="min-h-screen px-4 py-12">
+        <div class="max-w-3xl mx-auto">
+            <!-- Header -->
+            <div class="text-center mb-8">
+                <h2 class="text-4xl font-bold mb-3">Create Your Store</h2>
+                <p class="text-gray-400 text-lg">Start selling on our marketplace today</p>
+            </div>
+
+            <!-- Progress Steps -->
+            <div class="mb-12">
+                <div class="flex items-center justify-center space-x-4">
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white font-semibold">1</div>
+                        <span class="ml-2 text-sm font-medium">Store Info</span>
+                    </div>
+                    <div class="w-16 h-1 bg-gray-700"></div>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center text-gray-400 font-semibold">2</div>
+                        <span class="ml-2 text-sm font-medium text-gray-400">Verification</span>
+                    </div>
+                    <div class="w-16 h-1 bg-gray-700"></div>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center text-gray-400 font-semibold">3</div>
+                        <span class="ml-2 text-sm font-medium text-gray-400">Complete</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form -->
+            <div class="bg-gray-800 rounded-lg border border-gray-700 p-8">
+                <form action="/create-store" method="POST" class="space-y-6">
+                    <!-- Store Name -->
+                    <div>
+                        <label for="store_name" class="block text-sm font-medium mb-2">
+                            Store Name <span class="text-red-500">*</span>
+                        </label>
+                        <input type="text" id="store_name" name="store_name" required
+                            class="w-full bg-gray-700 text-white placeholder-gray-400 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            placeholder="Enter your store name">
+                        <p class="mt-2 text-sm text-gray-400">This will be displayed to customers on your store page</p>
+                    </div>
+
+                    <!-- Business Email -->
+                    <div>
+                        <label for="business_email" class="block text-sm font-medium mb-2">
+                            Business Email <span class="text-red-500">*</span>
+                        </label>
+                        <input type="email" id="business_email" name="business_email" required
+                            class="w-full bg-gray-700 text-white placeholder-gray-400 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            placeholder="business@example.com">
+                        <p class="mt-2 text-sm text-gray-400">We'll use this email for important store notifications</p>
+                    </div>
+
+                    <!-- Category -->
+                    <div>
+                        <label for="category" class="block text-sm font-medium mb-2">
+                            Store Category <span class="text-red-500">*</span>
+                        </label>
+                        <select id="category" name="category" required
+                            class="w-full bg-gray-700 text-white rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">Select a category</option>
+                            <option value="electronics">Electronics</option>
+                            <option value="fashion">Fashion & Apparel</option>
+                            <option value="home-garden">Home & Garden</option>
+                            <option value="sports">Sports & Outdoors</option>
+                            <option value="books">Books & Media</option>
+                            <option value="toys">Toys & Games</option>
+                            <option value="automotive">Automotive</option>
+                            <option value="beauty">Beauty & Personal Care</option>
+                            <option value="food">Food & Beverages</option>
+                            <option value="health">Health & Wellness</option>
+                            <option value="jewelry">Jewelry & Accessories</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <p class="mt-2 text-sm text-gray-400">Choose the category that best describes your products</p>
+                    </div>
+
+                    <!-- Store Description -->
+                    <div>
+                        <label for="description" class="block text-sm font-medium mb-2">
+                            Store Description
+                        </label>
+                        <textarea id="description" name="description" rows="4"
+                            class="w-full bg-gray-700 text-white placeholder-gray-400 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            placeholder="Tell customers about your store and what makes it unique..."></textarea>
+                        <p class="mt-2 text-sm text-gray-400">Optional: Help customers understand what your store offers</p>
+                    </div>
+
+                    <!-- Store URL -->
+                    <div>
+                        <label for="store_url" class="block text-sm font-medium mb-2">
+                            Store URL
+                        </label>
+                        <div class="flex items-center">
+                            <span class="bg-gray-700 text-gray-400 px-4 py-3 rounded-l-lg border-r border-gray-600">marketplace.com/store/</span>
+                            <input type="text" id="store_url" name="store_url"
+                                class="flex-1 bg-gray-700 text-white placeholder-gray-400 rounded-r-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                placeholder="your-store-name">
+                        </div>
+                        <p class="mt-2 text-sm text-gray-400">Choose a unique URL for your store</p>
+                    </div>
+
+                    <!-- Banking Information Section -->
+                    <div class="border-t border-gray-700 pt-6 mt-6">
+                        <h3 class="text-lg font-semibold mb-4">Banking Information</h3>
+                        <p class="text-sm text-gray-400 mb-6">Enter your bank details to receive payments from sales</p>
+
+                        <!-- Bank Account Number -->
+                        <div class="mb-4">
+                            <label for="bank_account_number" class="block text-sm font-medium mb-2">
+                                Bank Account Number <span class="text-red-500">*</span>
+                            </label>
+                            <input type="text" id="bank_account_number" name="bank_account_number" required
+                                class="w-full bg-gray-700 text-white placeholder-gray-400 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                placeholder="Enter your bank account number">
+                            <p class="mt-2 text-sm text-gray-400">Your earnings will be deposited to this account</p>
+                        </div>
+
+                        <!-- Routing Number -->
+                        <div>
+                            <label for="routing_number" class="block text-sm font-medium mb-2">
+                                Routing Number <span class="text-red-500">*</span>
+                            </label>
+                            <input type="text" id="routing_number" name="routing_number" required
+                                class="w-full bg-gray-700 text-white placeholder-gray-400 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                placeholder="Enter your bank routing number">
+                            <p class="mt-2 text-sm text-gray-400">9-digit code that identifies your bank</p>
+                        </div>
+                    </div>
+
+                    <!-- Terms and Conditions -->
+                    <div class="bg-gray-700 rounded-lg p-4">
+                        <div class="flex items-start">
+                            <input type="checkbox" id="seller_terms" name="seller_terms" required
+                                class="mt-1 rounded bg-gray-600 border-gray-500">
+                            <label for="seller_terms" class="ml-3 text-sm text-gray-300">
+                                I agree to the <a href="#" class="text-blue-400 hover:text-blue-300">Seller Terms and Conditions</a>,
+                                <a href="#" class="text-blue-400 hover:text-blue-300">Marketplace Policies</a>, and understand that
+                                I am responsible for complying with all applicable laws and regulations.
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex items-center justify-between pt-6">
+                        <a href="/" class="text-gray-400 hover:text-white font-medium">
+                            Cancel
+                        </a>
+                        <button type="submit"
+                            class="bg-blue-600 hover:bg-blue-700 text-white font-medium px-8 py-3 rounded-lg transition-colors">
+                            Continue to Verification
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Benefits Section -->
+            <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-gray-800 rounded-lg border border-gray-700 p-6 text-center">
+                    <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold mb-2">Low Fees</h3>
+                    <p class="text-sm text-gray-400">Competitive commission rates to maximize your profits</p>
+                </div>
+                <div class="bg-gray-800 rounded-lg border border-gray-700 p-6 text-center">
+                    <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold mb-2">Large Audience</h3>
+                    <p class="text-sm text-gray-400">Reach millions of potential customers worldwide</p>
+                </div>
+                <div class="bg-gray-800 rounded-lg border border-gray-700 p-6 text-center">
+                    <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold mb-2">24/7 Support</h3>
+                    <p class="text-sm text-gray-400">Get help whenever you need it from our support team</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 border-t border-gray-700 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="text-center text-sm text-gray-400">
+                <p>&copy; 2026 Marketplace. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

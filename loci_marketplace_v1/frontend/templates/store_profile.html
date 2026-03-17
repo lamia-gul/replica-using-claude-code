@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Store Profile | LOCI Marketplace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap');
+        body { font-family: 'Outfit', sans-serif; }
+        .loci-green { color: #8cc63f; }
+        .bg-loci-green { background-color: #8cc63f; }
+        .loci-purple { color: #6d5cae; }
+        .bg-loci-purple { background-color: #6d5cae; }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <header class="py-4 px-6 flex justify-between items-center bg-white border-b border-gray-100 shadow-sm">
+        <h1 class="text-3xl font-extrabold tracking-tighter loci-green">LOCI</h1>
+        <div class="flex items-center space-x-6">
+            <span class="text-sm text-gray-600">Welcome, <span class="font-bold loci-purple">Lamia Gul</span></span>
+            <div class="relative">
+                <i class="fa-solid fa-bell loci-purple text-xl cursor-pointer"></i>
+                <span class="absolute -top-1 -right-1 bg-red-500 text-white text-[9px] font-bold px-1 rounded-full">3</span>
+            </div>
+            <button class="loci-purple"><i class="fa-solid fa-bars text-2xl"></i></button>
+        </div>
+    </header>
+
+    <div class="flex min-h-screen">
+
+        <!-- Sidebar -->
+        <aside class="w-64 bg-white border-r border-gray-100 shadow-sm">
+            <div class="p-6">
+                <h2 class="text-lg font-bold text-gray-800 mb-6">Seller Dashboard</h2>
+                <nav class="space-y-2">
+                    <a href="/dashboard" class="flex items-center px-4 py-3 text-sm font-medium text-gray-600 hover:bg-gray-50 rounded-lg transition">
+                        <i class="fa-solid fa-chart-line mr-3 loci-purple"></i>
+                        Overview
+                    </a>
+                    <a href="/store-profile" class="flex items-center px-4 py-3 text-sm font-semibold bg-loci-green text-white rounded-lg">
+                        <i class="fa-solid fa-store mr-3"></i>
+                        Store Profile
+                    </a>
+                    <a href="/seller/products" class="flex items-center px-4 py-3 text-sm font-medium text-gray-600 hover:bg-gray-50 rounded-lg transition">
+                        <i class="fa-solid fa-box mr-3 loci-purple"></i>
+                        My Products
+                    </a>
+                    <a href="/seller/finances" class="flex items-center px-4 py-3 text-sm font-medium text-gray-600 hover:bg-gray-50 rounded-lg transition">
+                        <i class="fa-solid fa-dollar-sign mr-3 loci-purple"></i>
+                        Finances
+                    </a>
+                    <a href="/seller/orders" class="flex items-center px-4 py-3 text-sm font-medium text-gray-600 hover:bg-gray-50 rounded-lg transition">
+                        <i class="fa-solid fa-shopping-bag mr-3 loci-purple"></i>
+                        Orders
+                    </a>
+                    <a href="#" class="flex items-center px-4 py-3 text-sm font-medium text-gray-600 hover:bg-gray-50 rounded-lg transition">
+                        <i class="fa-solid fa-gear mr-3 loci-purple"></i>
+                        Settings
+                    </a>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-8">
+            <div class="max-w-5xl mx-auto">
+
+                <!-- Flash Messages -->
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                  {% if messages %}
+                    {% for category, message in messages %}
+                      <div class="mb-6 p-4 rounded-xl bg-[#8cc63f] text-white font-bold flex justify-between items-center shadow-lg">
+                          <span><i class="fa-solid fa-circle-check mr-2"></i> {{ message }}</span>
+                          <button onclick="this.parentElement.remove()" class="text-white hover:text-gray-200">
+                              <i class="fa-solid fa-xmark"></i>
+                          </button>
+                      </div>
+                    {% endfor %}
+                  {% endif %}
+                {% endwith %}
+
+                <!-- Page Header -->
+                <div class="mb-8">
+                    <h1 class="text-3xl font-bold text-gray-800 mb-2">Store Profile</h1>
+                    <p class="text-gray-500 text-sm">Manage your store information and financial details</p>
+                </div>
+
+                <!-- Form -->
+                <form action="/save-store-profile" method="POST" enctype="multipart/form-data">
+
+                    <!-- Profile Details Section -->
+                    <section class="bg-white p-8 rounded-[32px] shadow-sm border border-gray-50 mb-8">
+                        <h3 class="text-lg font-bold text-gray-800 mb-6">Profile Details</h3>
+                        <div class="space-y-6">
+                            <div>
+                                <label class="block text-xs font-bold text-gray-400 uppercase mb-2">Store Name</label>
+                                <input type="text" name="store_name" value="shabs cuisine"
+                                    class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-loci-green transition">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-400 uppercase mb-2">Store Description</label>
+                                <textarea name="store_description" rows="4"
+                                    class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-loci-green transition"
+                                    placeholder="Tell customers about your store..."></textarea>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-400 uppercase mb-2">Business Email</label>
+                                    <input type="email" name="business_email"
+                                        class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-loci-green transition"
+                                        placeholder="business@example.com">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-400 uppercase mb-2">Phone Number</label>
+                                    <input type="tel" name="phone_number"
+                                        class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-loci-green transition"
+                                        placeholder="+92 300 1234567">
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Store Identity Section -->
+                    <section class="bg-white p-8 rounded-[32px] shadow-sm border border-gray-50 mb-8">
+                        <h3 class="text-lg font-bold text-gray-800 mb-6 border-b pb-4">Store Identity</h3>
+                        <div class="space-y-6">
+                            <div>
+                                <label class="block text-xs font-bold text-gray-400 uppercase mb-2">Store Permalink</label>
+                                <div class="flex items-center">
+                                    <span class="bg-gray-100 text-gray-600 px-4 py-3 rounded-l-xl border border-r-0 border-gray-200 text-sm">locimarketplace.com/store/</span>
+                                    <input type="text" name="store_permalink" value="shabs-cuisine"
+                                        class="flex-1 border border-gray-200 rounded-r-xl px-4 py-3 text-sm outline-none focus:border-loci-green transition">
+                                </div>
+                                <p class="text-xs text-gray-400 mt-2">This is your unique store URL</p>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-gray-400 uppercase mb-2">Store Logo</label>
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-24 h-24 bg-gray-100 rounded-xl border-2 border-dashed border-gray-200 flex items-center justify-center">
+                                        <i class="fa-solid fa-image text-3xl text-gray-300"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <input type="file" name="store_logo" id="store_logo" class="hidden" accept="image/*">
+                                        <label for="store_logo" class="inline-block bg-loci-purple text-white px-6 py-2 rounded-lg text-sm font-semibold cursor-pointer hover:opacity-90 transition">
+                                            <i class="fa-solid fa-upload mr-2"></i>Upload Logo
+                                        </label>
+                                        <p class="text-xs text-gray-400 mt-2">Recommended: 400x400px, PNG or JPG</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Store Locator Section -->
+                    <section class="bg-white p-8 rounded-[32px] shadow-sm border border-gray-50 mb-8">
+                        <h3 class="text-lg font-bold text-gray-800 mb-6 border-b pb-4">Store Locator</h3>
+                        <div class="space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-400 uppercase mb-2">Street Address</label>
+                                    <input type="text" name="street_address" placeholder="123 Main Street"
+                                        class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-loci-green transition">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-400 uppercase mb-2">City</label>
+                                    <input type="text" name="city" placeholder="Karachi"
+                                        class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-loci-green transition">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-400 uppercase mb-2">State/Province</label>
+                                    <input type="text" name="state" placeholder="Sindh"
+                                        class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-loci-green transition">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-400 uppercase mb-2">Postal Code</label>
+                                    <input type="text" name="postal_code" placeholder="75500"
+                                        class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-loci-green transition">
+                                </div>
+                            </div>
+
+                            <!-- Map Placeholder -->
+                            <div>
+                                <label class="block text-xs font-bold text-gray-400 uppercase mb-2">Store Location</label>
+                                <div class="w-full h-64 bg-gray-100 rounded-xl border border-gray-200 flex items-center justify-center">
+                                    <div class="text-center">
+                                        <i class="fa-solid fa-map-location-dot text-5xl text-gray-300 mb-3"></i>
+                                        <p class="text-sm text-gray-500 font-medium">Map Preview</p>
+                                        <p class="text-xs text-gray-400 mt-1">Your store location will appear here</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Personal Information Section -->
+                    <section class="bg-white p-8 rounded-[32px] shadow-sm border border-gray-50 mb-8">
+                        <h3 class="text-lg font-bold mb-6 border-b pb-4 text-gray-800">Personal Information</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-[10px] font-bold text-gray-400 uppercase mb-2">First name</label>
+                                <input type="text" name="first_name" placeholder="laiba" class="w-full border border-gray-100 rounded-xl px-4 py-3 text-sm focus:border-loci-green outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-gray-400 uppercase mb-2">Last name</label>
+                                <input type="text" name="last_name" placeholder="gul" class="w-full border border-gray-100 rounded-xl px-4 py-3 text-sm focus:border-loci-green outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-gray-400 uppercase mb-2">Email address</label>
+                                <input type="email" name="email" placeholder="laibagul434@gmail.com" class="w-full border border-gray-100 rounded-xl px-4 py-3 text-sm focus:border-loci-green outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-gray-400 uppercase mb-2">Phone No</label>
+                                <input type="text" name="phone_no" placeholder="033-432-7580" class="w-full border border-gray-100 rounded-xl px-4 py-3 text-sm focus:border-loci-green outline-none">
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Financial Information Section -->
+                    <section class="bg-white p-8 rounded-[32px] shadow-sm border border-gray-50 mb-8">
+                        <h3 class="text-lg font-bold text-gray-800 mb-6">Financial Information</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs font-bold text-gray-400 uppercase mb-2">Account Number</label>
+                                <input type="text" name="acc_number"
+                                    class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-loci-green transition"
+                                    placeholder="Enter account number">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-400 uppercase mb-2">Account Title</label>
+                                <input type="text" name="acc_title"
+                                    class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-loci-green transition"
+                                    placeholder="Enter account title">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-400 uppercase mb-2">Routing Number</label>
+                                <input type="text" name="routing_number"
+                                    class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-loci-green transition"
+                                    placeholder="Enter routing number">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-400 uppercase mb-2">Tax Payer Number</label>
+                                <input type="text" name="tax_id"
+                                    class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-loci-green transition"
+                                    placeholder="Enter tax ID">
+                            </div>
+                        </div>
+
+                        <!-- W-9 Upload -->
+                        <div class="mt-6 border-2 border-dashed border-gray-200 p-8 rounded-xl text-center hover:border-loci-purple transition cursor-pointer">
+                            <input type="file" name="w9_pdf" id="w9_pdf" class="hidden" accept=".pdf">
+                            <label for="w9_pdf" class="cursor-pointer">
+                                <i class="fa-solid fa-cloud-arrow-up text-4xl loci-purple mb-3 block"></i>
+                                <p class="text-sm font-bold loci-purple mb-1">Upload W-9 Form (PDF)</p>
+                                <p class="text-xs text-gray-400">Click to browse or drag and drop</p>
+                            </label>
+                        </div>
+                    </section>
+
+                    <!-- Action Buttons -->
+                    <div class="flex justify-end space-x-4">
+                        <button type="button" onclick="window.location.href='/dashboard'"
+                            class="text-gray-400 font-bold px-8 py-3 rounded-xl hover:bg-gray-100 transition">
+                            Cancel
+                        </button>
+                        <button type="submit"
+                            class="bg-loci-purple text-white px-10 py-3 rounded-xl font-bold shadow-sm hover:opacity-90 transition">
+                            Save Changes
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+        </main>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white pt-16 pb-8 border-t border-gray-100 mt-10">
+        <div class="container mx-auto px-6 max-w-7xl flex flex-col md:flex-row justify-between">
+            <div class="mb-10 md:mb-0">
+                <h1 class="text-3xl font-extrabold tracking-tighter loci-green mb-6">LOCI</h1>
+                <h5 class="font-bold text-xs tracking-widest mb-4">LET US HELP YOU</h5>
+                <p class="text-gray-500 text-sm mb-1">If you have any questions, please contact us at:</p>
+                <a href="mailto:support@locimarketplace.com" class="loci-green font-bold text-sm underline">support@locimarketplace.com</a>
+
+                <h5 class="font-bold text-xs tracking-widest mt-8 mb-4 uppercase">Social Media</h5>
+                <div class="flex space-x-3">
+                    <span class="w-10 h-10 bg-loci-green rounded-full flex items-center justify-center text-white cursor-pointer hover:opacity-90 transition">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </span>
+                    <span class="w-10 h-10 bg-loci-green rounded-full flex items-center justify-center text-white cursor-pointer hover:opacity-90 transition">
+                        <i class="fa-brands fa-instagram"></i>
+                    </span>
+                    <span class="w-10 h-10 bg-loci-green rounded-full flex items-center justify-center text-white cursor-pointer hover:opacity-90 transition">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </span>
+                    <span class="w-10 h-10 bg-loci-green rounded-full flex items-center justify-center text-white cursor-pointer hover:opacity-90 transition">
+                        <i class="fa-brands fa-twitter"></i>
+                    </span>
+                </div>
+            </div>
+            <div class="md:w-1/4">
+                <h5 class="font-bold text-sm mb-6 uppercase">HOME</h5>
+                <ul class="space-y-4 text-gray-500 text-sm font-medium">
+                    <li><a href="/" class="hover:text-loci-green transition">Home</a></li>
+                    <li><a href="/products" class="hover:text-loci-green transition">Products</a></li>
+                    <li><a href="/dashboard" class="hover:text-loci-green transition">Dashboard</a></li>
+                    <li><a href="#" class="hover:text-loci-green transition">Wishlist</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
